@@ -10,7 +10,8 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      // define association here
+      // define association herecommenttable
+      this.hasMany(models.likesTable,{foreignKey:"postId", as:"total number of likes"})
     }
   } 
   const{v4:uuidv4}=require("uuid")

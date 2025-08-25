@@ -61,3 +61,21 @@ exports.deleteOnepost = async (req, res) => {
     })
   }
 }    
+
+
+
+exports.getAllAndLikes = async (req,res)=>{
+  try {
+    
+    const data = await postTable.findAll({include:"total number of likes"})
+    res.status(200).json({
+      message:"all info retrieved",
+      data
+    })
+  } catch (error) {
+    res.status(500).json({
+      message:"internal server error",
+      error:error.message
+    })
+  }
+}
